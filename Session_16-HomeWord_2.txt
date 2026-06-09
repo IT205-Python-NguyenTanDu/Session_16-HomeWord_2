@@ -1,0 +1,75 @@
+===========================================================
+       PHÂN TÍCH LỖI — CẬP NHẬT ĐƠN THUỐC BỆNH NHÂN
+===========================================================
+
+
+Câu 1:
+-------
+Tại sao new_prescription.append("Oresol") lại làm thay đổi cả
+biến yesterday_prescription nằm bên ngoài hàm?
+
+    Vì dòng lệnh:
+        new_prescription = old_prescription
+
+    KHÔNG tạo ra một danh sách mới. Python chỉ tạo thêm một "nhãn"
+    (biến) mới trỏ về CÙNG MỘT VÙNG NHỚ với old_prescription. Đây
+    gọi là Aliasing (tham chiếu đối tượng).
+
+    Lúc này new_prescription và old_prescription (tức yesterday_prescription
+    bên ngoài hàm) đều đang trỏ đến cùng một list trong bộ nhớ. Vì
+    vậy, mọi thao tác thay đổi nội dung qua new_prescription (như
+    append) đều đồng thời làm thay đổi yesterday_prescription — đây
+    là nguyên nhân khiến "Oresol" bị chèn trái phép vào lịch sử đơn
+    thuốc hôm qua.
+
+    Minh họa:
+        yesterday_prescription  ──┐
+                                  ├──► ["Panadol", "Vitamin C", "Amoxicillin"]
+        new_prescription        ──┘
+        (cả hai cùng trỏ một vùng nhớ)
+
+
+Câu 2:
+-------
+Các cách tạo bản sao độc lập của List?
+
+    Cách 1 — Dùng phương thức copy():
+        new_prescription = old_prescription.copy()
+
+    Cách 2 — Dùng slice toàn bộ list:
+        new_prescription = old_prescription[:]
+
+    Cách 3 — Dùng hàm list() để tạo list mới từ list cũ:
+        new_prescription = list(old_prescription)
+
+    Với các cách trên, new_prescription là một list MỚI hoàn toàn
+    độc lập. Thay đổi new_prescription sẽ không ảnh hưởng gì đến
+    old_prescription.
+
+
+Câu 3:
+-------
+Tại sao lệnh new_prescription[0].replace("Panadol", "Paracetamol")
+không có tác dụng?
+
+    Vì String trong Python có tính BẤT BIẾN (Immutable). Phương thức
+    replace() không sửa chuỗi gốc mà tạo ra một chuỗi mới rồi trả về.
+    Dòng lệnh trên tạo ra chuỗi "Paracetamol" nhưng không lưu nó vào
+    đâu cả. Chuỗi mới bị bỏ đi ngay lập tức, còn new_prescription[0]
+    vẫn giữ nguyên giá trị "Panadol".
+
+
+Câu 4:
+-------
+Cần sửa lại cú pháp như thế nào để index 0 thực sự được cập nhật?
+
+    Phải gán chuỗi mới trả về từ replace() đè lại vào đúng vị trí
+    index 0 trong list:
+
+        SAI  — kết quả replace() bị bỏ đi:
+            new_prescription[0].replace("Panadol", "Paracetamol")
+
+        ĐÚNG — gán lại vào đúng vị trí index:
+            new_prescription[0] = new_prescription[0].replace("Panadol", "Paracetamol")
+
+===========================================================
